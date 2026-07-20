@@ -1,0 +1,21 @@
+1. Find any record where Name is Somu
+
+{"Name" : "Somu"}
+
+2. Find any record where total payment amount (Payment.Total) is 600
+
+{"Payment.Total" : 600}
+
+3. Find any record where price (Transaction.price) is between 300 to 500
+
+{"Transaction.Price" : {$gte: 300, $lte: 500}}
+
+4. Calculate the total transaction amount by adding up Payment.Total in all 
+records
+
+{
+  _id: null,
+  totalTransactionAmount: {
+    $sum: "$Payment.Total"
+  }
+}
